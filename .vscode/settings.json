@@ -88,11 +88,11 @@
     ".vscode",
     ".vscode-insiders",
     "node_modules",
+    "package-lock.json",
+    "pnpm-lock.yaml",
     "settings.json",
     "vscode-extension",
-    "package-lock.json",
-    "yarn.lock",
-    "pnpm-lock.yaml"
+    "yarn.lock"
   ],
   "cSpell.ignoreRandomStrings": true,
   "cSpell.language": "en-US,en-GB,vi,en",
@@ -169,50 +169,50 @@
     "[*Dark*]": {
       "textMateRules": [
         {
+          "scope": "ref.matchtext",
           "settings": {
             "foreground": "#fff"
-          },
-          "scope": "ref.matchtext"
+          }
         }
       ]
     },
     "[*Light*]": {
       "textMateRules": [
         {
+          "scope": "ref.matchtext",
           "settings": {
             "foreground": "#000"
-          },
-          "scope": "ref.matchtext"
+          }
         }
       ]
     },
     "[Catppuccin Latte]": {
       "textMateRules": [
         {
-          "settings": {
-            "foreground": "#4c4f69"
-          },
           "scope": [
             "entity.name.label.ts"
-          ]
+          ],
+          "settings": {
+            "foreground": "#4c4f69"
+          }
         }
       ]
     },
     "textMateRules": [
       {
-        "settings": {
-          "fontStyle": "italic"
-        },
         "scope": [
+          "constant.language",
           "keyword",
           "keyword.control",
-          "keyword.operator",
           "keyword.declaration",
-          "storage.type",
+          "keyword.operator",
           "storage.modifier",
-          "variable.language",
-          "constant.language"
-        ]
+          "storage.type",
+          "variable.language"
+        ],
+        "settings": {
+          "fontStyle": "italic"
+        }
       }
     ]
   },
@@ -236,7 +236,6 @@
     "tsconfig.json": "tsconfig.*.json"
   },
   "files.associations": {
-    "license": "plaintext",
     "*.csproj": "msbuild",
     "*.css": "tailwindcss",
     "*.css.liquid": "liquid-css",
@@ -254,6 +253,7 @@
     ".env.*": "dotenv",
     "CHANGELOG": "markdown",
     "Directory.Build.props": "msbuild",
+    "license": "plaintext",
     "readme": "markdown"
   },
   "files.autoSave": "onFocusChange",
@@ -386,48 +386,48 @@
     "settings.tsImportSorter.configuration.groupRules"
   ],
   "sort-json.settings.orderOverrideKeys": [
-    "id",
-    "name",
-    "label",
-    "version",
-    "type",
-    "description",
-    "command",
-    "program",
-    "request",
-    "runtimeExecutable",
-    "runtimeArgs",
-    "cwd",
     "args",
-    "private",
-    "license",
     "author",
     "base",
-    "folders",
-    "tasks",
-    "launch",
-    "settings",
-    "extensions",
-    "packageManager",
-    "engines",
-    "main",
-    "exports",
-    "scripts",
-    "dependencies",
-    "devDependencies",
-    "peerDependencies",
-    "optionalDependencies",
-    "repository",
-    "homepage",
     "bugs",
-    "publishConfig",
+    "command",
+    "cwd",
+    "dependencies",
+    "description",
+    "devDependencies",
+    "engines",
+    "exports",
+    "extensions",
     "files",
-    "keywords"
+    "folders",
+    "homepage",
+    "id",
+    "keywords",
+    "label",
+    "launch",
+    "license",
+    "main",
+    "name",
+    "optionalDependencies",
+    "packageManager",
+    "peerDependencies",
+    "private",
+    "program",
+    "publishConfig",
+    "repository",
+    "request",
+    "runtimeArgs",
+    "runtimeExecutable",
+    "scripts",
+    "settings",
+    "tasks",
+    "type",
+    "version"
   ],
   "sort-json.settings.sortMode": "Objects Only",
   "tailwindCSS.classAttributes": [
-    "className",
-    "/.+ClassName/"
+    "/.+ClassName/",
+    "className"
   ],
   "tailwindCSS.classFunctions": [
     "cn",
@@ -456,15 +456,15 @@
       "flags": "scripts",
       "regex": "^(?!(\\.)|(@project-a))",
       "subGroups": [
-        "^(?=node:)",
-        "^(?!@project-a)"
+        "^(?!@project-a)",
+        "^(?=node:)"
       ]
     },
     {
       "flags": "scripts",
       "subGroups": [
-        "^(?=@project-a)",
         "^(?=@)",
+        "^(?=@project-a)",
         "^(?=\\.)"
       ]
     },
@@ -473,15 +473,15 @@
       "importType": true,
       "regex": "^(?!(\\.)|(@project-a))",
       "subGroups": [
-        "^(?=node:)",
-        "^(?!@project-a)"
+        "^(?!@project-a)",
+        "^(?=node:)"
       ]
     },
     {
       "importType": true,
       "subGroups": [
-        "^(?=@project-a)",
         "^(?=@)",
+        "^(?=@project-a)",
         "^(?=\\.)"
       ]
     },
@@ -489,14 +489,14 @@
     {
       "regex": "^(?!(\\.)|(@project-a))",
       "subGroups": [
-        "^(?=node:)",
-        "^(?!@project-a)"
+        "^(?!@project-a)",
+        "^(?=node:)"
       ]
     },
     {
       "subGroups": [
-        "^(?=@project-a)",
         "^(?=@)",
+        "^(?=@project-a)",
         "^(?=\\.)"
       ]
     }
@@ -526,7 +526,7 @@
     "*.md": "vscode.markdown.preview.editor"
   },
   "workbench.experimental.modernUI": true,
-  "workbench.iconTheme": "catppuccin-mocha",
+  "workbench.iconTheme": "material-icon-theme",
   "workbench.list.smoothScrolling": true,
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.startupEditor": "none",
