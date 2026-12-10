@@ -24,7 +24,6 @@
     "mhutchie.git-graph",
     "mrmlnc.vscode-scss",
     "ms-azuretools.vscode-containers",
-    "ms-azuretools.vscode-containers",
     "ms-azuretools.vscode-docker",
     "pflannery.vscode-versionlens",
     "piotrpalarz.vscode-gitignore-generator",
@@ -39,7 +38,6 @@
     "unifiedjs.vscode-mdx",
     "wmaurer.change-case",
     "yzhang.markdown-all-in-one",
-    "zokugun.explicit-folding",
     "ztluwu.lucide-icons"
   ]
 }
