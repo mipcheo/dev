@@ -38,6 +38,7 @@
     "unifiedjs.vscode-mdx",
     "wmaurer.change-case",
     "yzhang.markdown-all-in-one",
-    "ztluwu.lucide-icons"
+    "ztluwu.lucide-icons",
+    "yoavbls.pretty-ts-errors"
   ]
 }
