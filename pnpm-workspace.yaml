@@ -9,74 +9,60 @@ nodeLinker: hoisted
 
 # Every direct package's version lives here, exact, and each package.json says "catalog:"
 savePrefix: ''
-catalogMode: strict
-cleanupUnusedCatalogs: true
 catalog:
-  '@eslint/js': 10.0.1
-  '@next/eslint-plugin-next': 16.4.6
-  '@stylistic/eslint-plugin': 6.0.1
-  '@types/eslint-plugin-jsx-a11y': 6.10.1
-  '@types/node': 26.6.6
-  '@typescript/native': 'npm:typescript@7.0.2'
-  eslint: 10.15.0
-  eslint-config-prettier: 10.1.8
-  eslint-import-resolver-typescript: 4.4.5
-  eslint-plugin-import-x: 4.18.1
-  eslint-plugin-jsdoc: 65.5.3
-  eslint-plugin-jsx-a11y: 6.10.2
-  eslint-plugin-mdx: 3.10.1
-  eslint-plugin-perfectionist: 5.14.0
-  eslint-plugin-prettier: 5.5.7
-  eslint-plugin-react: 7.37.5
-  eslint-plugin-react-hooks: 7.1.1
-  eslint-plugin-react-refresh: 0.5.8
-  eslint-plugin-sonarjs: 4.2.2
-  eslint-plugin-storybook: 10.6.8
-  eslint-plugin-unicorn: 80.0.0
-  eslint-plugin-unused-imports: 4.4.1
-  globals: 17.14.0
-  prettier: 3.10.1
-  prettier-plugin-jsdoc: 1.8.1
-  prettier-plugin-markdown-compact-tables: 1.0.0
-  prettier-plugin-multiline-arrays: 4.1.11
-  prettier-plugin-tailwindcss: 0.8.1
-  typescript: 'npm:@typescript/typescript6@6.0.2'
-  typescript-eslint: 8.74.0
-  vitest: 5.1.1
+  mode: strict
+  unused: prune
+  entries:
+    '@eslint/js': 10.0.1
+    '@next/eslint-plugin-next': 16.5.1
+    '@stylistic/eslint-plugin': 6.1.0
+    '@types/eslint-plugin-jsx-a11y': 6.10.1
+    '@types/node': 26.6.12
+    '@typescript/native': 'npm:typescript@7.0.2'
+    eslint: 10.15.0
+    eslint-config-prettier: 10.2.0
+    eslint-import-resolver-typescript: 4.4.6
+    eslint-plugin-import-x: 4.20.1
+    eslint-plugin-jsdoc: 65.8.2
+    eslint-plugin-jsx-a11y: 6.10.2
+    eslint-plugin-mdx: 3.10.2
+    eslint-plugin-perfectionist: 5.14.0
+    eslint-plugin-prettier: 5.5.7
+    eslint-plugin-react: 7.37.5
+    eslint-plugin-react-hooks: 7.1.1
+    eslint-plugin-react-refresh: 0.5.8
+    eslint-plugin-sonarjs: 4.2.3
+    eslint-plugin-storybook: 11.0.5
+    eslint-plugin-unicorn: 81.0.2
+    eslint-plugin-unused-imports: 4.4.1
+    globals: 17.15.0
+    prettier: 3.10.3
+    prettier-plugin-jsdoc: 1.8.1
+    prettier-plugin-markdown-compact-tables: 1.0.1
+    prettier-plugin-multiline-arrays: 4.1.11
+    prettier-plugin-tailwindcss: 0.8.1
+    typescript: 'npm:@typescript/typescript6@6.0.2'
+    typescript-eslint: 8.75.0
+    vitest: 5.1.2
 
 catalogs:
   # The ranges a published package asks its consumer for, each package.json saying "catalog:peers"; a peer is also a dev dependency at the exact version above
   peers:
-    eslint: ^10.15
-    prettier: ^3.5
-    typescript: ^6.0.0 || ^7.0.0
+    eslint: ^10
+    prettier: ^3
+    typescript: ^6 || ^7
 
 overrides:
-  eslint: ^10.15.0
-  glob: ^14.0.6
+  '@typescript/native:peer': '*'
+  eslint:peer: '*'
+  typescript:peer: '*'
+  eslint: ^10.17.0
+  glob: ^15.0.5
 
 # An unmet peer dependency fails the install, except on eslint and typescript, where whether versions work together is judged by the build and the tests
 strictPeerDependencies: true
-peerDependencyRules:
-  allowAny:
-    - '@typescript/native'
-    - eslint
-    - typescript
 
 # A release younger than one day is refused, with no fall-back to an older version; the versions the author
 # took before their day had passed are listed here
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
-minimumReleaseAgeExclude:
-  - '@typescript-eslint/eslint-plugin@8.74.0'
-  - '@typescript-eslint/parser@8.74.0'
-  - '@typescript-eslint/project-service@8.74.0'
-  - '@typescript-eslint/scope-manager@8.74.0'
-  - '@typescript-eslint/tsconfig-utils@8.74.0'
-  - '@typescript-eslint/type-utils@8.74.0'
-  - '@typescript-eslint/types@8.74.0'
-  - '@typescript-eslint/typescript-estree@8.74.0'
-  - '@typescript-eslint/utils@8.74.0'
-  - '@typescript-eslint/visitor-keys@8.74.0'
-  - eslint-plugin-jsdoc@65.5.3
-  - typescript-eslint@8.74.0
