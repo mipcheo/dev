@@ -1,6 +1,6 @@
 {
   "name": "@mipcheo/tsconfig",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Strict, standards-based tsconfig bases for TypeScript, React, Next.js and NestJS",
   "license": "MIT",

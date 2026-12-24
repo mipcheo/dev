@@ -1,6 +1,6 @@
 {
   "name": "@mipcheo/prettier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Opinionated, standards-based Prettier configs with JSDoc, Markdown and Tailwind CSS support",
   "license": "MIT",
