@@ -13,14 +13,14 @@ import { JS_FILE_PATTERN, TS_FILE_PATTERN } from '../constants.js';
  */
 
 /**
- * Stylistic ESLint configuration: the layout rules kept on after Prettier's config turned the formatting rules off, and the order of a file's imports, exports
- * and declarations. Added after `prettier()`.
+ * Stylistic ESLint configuration: the layout rules kept on after Prettier's config turned the formatting rules off, and the order of a file's imports and
+ * exports. Declarations stay where they are, since moving one above what it needs can break the file as it loads. Added after `prettier()`.
  *
- * @param {Options} options The options for the Stylistic ESLint configuration.
+ * @param {Options} [options] The options for the Stylistic ESLint configuration.
  *
  * @returns {Linter.Config[]} Stylistic ESLint configuration.
  */
-export function stylistic({ namespace = '' }) {
+export function stylistic({ namespace = '' } = {}) {
   return defineConfig({
     files: [TS_FILE_PATTERN, JS_FILE_PATTERN],
     plugins: {
@@ -31,7 +31,9 @@ export function stylistic({ namespace = '' }) {
       // Standard
       'curly': ['error', 'all'],
       'arrow-body-style': ['error', 'as-needed'],
-      'object-shorthand': 'error',
+
+      // Properties only: a method cannot be called with `new`, so shortening a function can break the code that uses it
+      'object-shorthand': ['error', 'properties'],
       'no-useless-rename': 'error',
       'no-unneeded-ternary': 'error',
       'id-length': [
@@ -106,29 +108,6 @@ export function stylistic({ namespace = '' }) {
         'error',
         {
           groups: ['type-export', 'value-export'],
-        },
-      ],
-      'perfectionist/sort-modules': [
-        'error',
-        {
-          type: 'unsorted',
-          newlinesBetweenOverloadSignatures: 1,
-          groups: [
-            [
-              'export-enum',
-              'export-interface',
-              'export-type',
-              'export-class',
-              'export-function',
-            ],
-            [
-              'enum',
-              'interface',
-              'type',
-              'class',
-              'function',
-            ],
-          ],
         },
       ],
 

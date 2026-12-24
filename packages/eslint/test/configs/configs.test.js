@@ -2,6 +2,8 @@
 
 import path from 'node:path';
 import { ESLint, Linter } from 'eslint';
+import importPlugin from 'eslint-plugin-import-x';
+import unicornPlugin from 'eslint-plugin-unicorn';
 import { describe, expect, it } from 'vitest';
 
 import { base } from '../../src/configs/base.js';
@@ -44,6 +46,19 @@ function collectRules(configs) {
  */
 function collectGlobalIgnores(configs) {
   return configs.filter((config) => Object.keys(config).every((key) => key === 'ignores' || key === 'name')).flatMap((config) => config.ignores ?? []);
+}
+
+/**
+ * Fixes a file with the Stylistic configuration alone.
+ *
+ * @param {string} code The file.
+ *
+ * @returns {string} The fixed file.
+ */
+function fixWithStylistic(code) {
+  const configs = defineConfig({ plugins: { 'unicorn': unicornPlugin, 'import-x': importPlugin } }, stylistic());
+
+  return new Linter().verifyAndFix(code, configs, { filename: 'file.js' }).output;
 }
 
 describe('defineConfig', () => {
@@ -221,6 +236,39 @@ describe('stylistic', () => {
 
     expect(rules['perfectionist/sort-imports']).toEqual(['error', expect.objectContaining({ internalPattern: ['^@mipcheo/'] })]);
     expect(rules['curly']).toEqual(['error', 'all']);
+  });
+
+  it('needs no options', () => {
+    expect(collectRules(stylistic())).toEqual(collectRules(stylistic({ namespace: '' })));
+  });
+
+  describe('fixes', () => {
+    it('leaves an exported class below the class it needs', () => {
+      const code = `class Helper {
+  static value = 1;
+}
+
+function read() {
+  return Helper.value;
+}
+
+export class Main {
+  static size = read();
+}
+`;
+
+      expect(fixWithStylistic(code)).toBe(code);
+    });
+
+    it('leaves a function of an object a function, which "new" can call', () => {
+      const code = 'const shapes = { Circle: function () {} };\n';
+
+      expect(fixWithStylistic(code)).toBe(code);
+    });
+
+    it('shortens a property that repeats its name', () => {
+      expect(fixWithStylistic('const shape = { size: size };\n')).toBe('const shape = { size };\n');
+    });
   });
 });
 
