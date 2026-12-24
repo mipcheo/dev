@@ -5,6 +5,9 @@
  * } from 'prettier'
  */
 
+// @ts-expect-error The plugin ships no types
+import markdownCompactTablesPlugin from 'prettier-plugin-markdown-compact-tables';
+
 import { MARKDOWN_FILE_PATTERN } from '../constants.js';
 
 /**
@@ -20,7 +23,7 @@ export function markdown() {
   };
 
   return {
-    plugins: ['prettier-plugin-markdown-compact-tables'],
+    plugins: [markdownCompactTablesPlugin],
 
     overrides: [
       {

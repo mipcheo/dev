@@ -63,9 +63,11 @@ export default defineConfig(base(), jsdoc(), markdown());
 | `jsdocDescriptionWithDot` | `true` | Descriptions end with a dot. |
 | `jsdocSeparateReturnsFromParam` | `true` | Blank line before `@returns`. |
 | `jsdocSeparateTagGroups` | `true` | Blank line between tag groups. |
-| `jsdocPreferCodeFences` | `true` | Code examples in fences. |
+| `jsdocPreferCodeFences` | `true` | Indented code in a description becomes a fenced block. |
 | `multilineArraysWrapThreshold` | `3` | Arrays of more than 3 items, one item per line. |
 | `multilineArraysLinePattern` | `''` | No fixed number of items per line. |
+
+Fence the code in `@example` yourself: without a fence, its lines are joined into one.
 
 ### `markdown()`
 
@@ -77,6 +79,8 @@ Compacts tables. In `.md` and `.mdx` files:
 | `proseWrap` | `'never'` | One line per paragraph. |
 
 ### `tailwindcss(options)`
+
+Add it last: Prettier uses the last plugin that can read a file.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |

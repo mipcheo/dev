@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { format } from 'prettier';
 import { describe, expect, it } from 'vitest';
 
@@ -7,6 +8,8 @@ import { markdown } from '../src/configs/markdown.js';
 import { tailwindcss } from '../src/configs/tailwindcss.js';
 import { MARKDOWN_FILE_PATTERN } from '../src/constants.js';
 import { defineConfig } from '../src/index.js';
+
+const STYLESHEET_PATH = path.join(import.meta.dirname, 'fixtures/app.css');
 
 describe('defineConfig', () => {
   it('gives an empty plugin list when nothing is merged', () => {
@@ -86,7 +89,7 @@ describe('markdown', () => {
   it('applies the Markdown options to Markdown files only', () => {
     const config = markdown();
 
-    expect(config.plugins).toEqual(['prettier-plugin-markdown-compact-tables']);
+    expect(config.plugins).toEqual([expect.any(Object)]);
     expect(config.overrides).toEqual([{ files: [MARKDOWN_FILE_PATTERN], options: { printWidth: Infinity, proseWrap: 'never' } }]);
   });
 
@@ -96,17 +99,43 @@ describe('markdown', () => {
 
     expect(output).toBe(`${paragraph}\n`);
   });
+
+  it('compacts tables', async () => {
+    const output = await format('| name | size |\n|---|:-:|\n| a long cell | 1 |\n', { ...defineConfig(base(), markdown()), filepath: 'README.md' });
+
+    expect(output).toBe('| name | size |\n| --- | :-: |\n| a long cell | 1 |\n');
+  });
 });
 
 describe('tailwindcss', () => {
   it('adds the Tailwind CSS plugin and points at the stylesheet it is given', () => {
     const config = tailwindcss({ stylesheetPath: './src/app.css' });
 
-    expect(config.plugins).toEqual(['prettier-plugin-tailwindcss']);
+    expect(config.plugins).toEqual([expect.any(Object)]);
     expect(config).toMatchObject({
       tailwindStylesheet: './src/app.css',
       tailwindAttributes: ['className', '/.+ClassName/'],
       tailwindFunctions: ['cn', 'cva', 'tw'],
     });
+  });
+
+  it.each(['babel', 'typescript'])('sorts classes and leaves arrays alone without the JSDoc configuration, with the %s parser', async (parser) => {
+    const output = await format('const sizes = [1, 2, 3, 4];\nconst box = <div className="p-4  flex mt-2" />;\n', {
+      ...defineConfig(base(), tailwindcss({ stylesheetPath: STYLESHEET_PATH })),
+      parser,
+    });
+
+    expect(output).toBe('const sizes = [1, 2, 3, 4];\nconst box = <div className="mt-2 flex p-4" />;\n');
+  });
+
+  it.each(['babel', 'typescript'])('sorts classes, formats JSDoc and wraps long arrays after the JSDoc configuration, with the %s parser', async (parser) => {
+    const output = await format('/** Sizes\n * @type {number[]} */\nconst sizes = [1, 2, 3, 4];\nconst box = <div className="p-4  flex mt-2" />;\n', {
+      ...defineConfig(base(), jsdoc(), tailwindcss({ stylesheetPath: STYLESHEET_PATH })),
+      parser,
+    });
+
+    expect(output).toContain(' * Sizes.\n');
+    expect(output).toContain('const sizes = [\n  1,\n  2,\n  3,\n  4,\n];\n');
+    expect(output).toContain('className="mt-2 flex p-4"');
   });
 });
