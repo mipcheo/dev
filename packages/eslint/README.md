@@ -10,28 +10,36 @@ pnpm add -D @mipcheo/eslint eslint typescript@npm:@typescript/typescript6
 
 `eslint` and `typescript` come from your project. `typescript` must be TypeScript 6: `typescript-eslint` does not support 7 yet.
 
-Some plugins may warn on install (unsupported ESLint or TypeScript version, deprecated `glob`). It is harmless; to silence it, add to your project:
+Node.js must be 22.22.2+ (22.x), 24.15+ (24.x) or 26+.
 
-```yaml
-# pnpm-workspace.yaml
-overrides:
-  eslint: ^10.15.0
-  glob: ^14.0.6
+`eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not list ESLint 10 yet, so the install warns. It is harmless, but with `strictPeerDependencies: true` it fails the install. To accept ESLint 10, add to your project:
 
-peerDependencyRules:
-  allowAny:
-    - '@typescript/native'
-    - eslint
-    - typescript
-```
+- pnpm 12:
 
-| Setting | Effect |
-| --- | --- |
-| `overrides.eslint` | Every plugin uses this ESLint version. |
-| `overrides.glob` | Replaces the deprecated `glob@10`. |
-| `peerDependencyRules.allowAny` | No warning when a plugin asks for another version of these. Needed with `strictPeerDependencies: true`, which otherwise fails the install. |
+  ```yaml
+  # pnpm-workspace.yaml
+  overrides:
+    eslint:peer: '*'
+  ```
 
-With npm, put the two `overrides` lines under `"overrides"` in `package.json`; npm has no `peerDependencyRules`.
+- pnpm 10 and 11:
+
+  ```yaml
+  # pnpm-workspace.yaml
+  peerDependencyRules:
+    allowAny:
+      - eslint
+  ```
+
+- npm, in `package.json`:
+
+  ```json
+  {
+    "overrides": {
+      "eslint": "$eslint"
+    }
+  }
+  ```
 
 ## Usage
 
@@ -73,7 +81,7 @@ Put `base()` first and `prettier()` before `stylistic()`.
 
 ### `base(options)`
 
-Catches bugs, checks types, and enforces naming and clean imports in JS and TS files. Ignores `node_modules`, `dist`, `build` and `out`.
+Catches bugs, checks types, and enforces naming and clean imports in JS and TS files, except `.cjs` and `.cts`. Ignores `node_modules`, `dist`, `build` and `out`.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -86,7 +94,7 @@ Catches bugs, checks types, and enforces naming and clean imports in JS and TS f
 
 ### `jsdoc()`
 
-Exported functions, classes, types and variables need JSDoc, and it must match the code. No options.
+Exported functions, classes, types and variables need JSDoc, and it must match the code. These are warnings: run `eslint --max-warnings 0` to fail on them. No options.
 
 ### `prettier()`
 
@@ -102,11 +110,11 @@ Braces, blank lines, comments and short names, plus the order of imports and exp
 
 ### `react()`
 
-React, hooks, fast refresh and JSX accessibility, for React 19. No options.
+React, hooks and JSX accessibility, for React 19. No options.
 
 ### `nextjs(options)`
 
-Next.js and Core Web Vitals rules. A `*.action.*` file must start with `'use server'`. Use with `react()`.
+Next.js and Core Web Vitals rules. A `*.action.*` file must start with `'use server'`. Ignores `.next` and `next-env.d.ts`. Use with `react()`.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |

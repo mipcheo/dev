@@ -14,6 +14,12 @@ pnpm add -D @mipcheo/tsconfig typescript @types/node
 pnpm add -D typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript
 ```
 
+If your code uses decorators, as NestJS does, also install `tslib`. Without it, `tsc` reports an error:
+
+```sh
+pnpm add tslib
+```
+
 ## Usage
 
 ```json

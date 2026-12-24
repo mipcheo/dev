@@ -21,8 +21,10 @@ pnpm install
 | `pnpm format` | Format with Prettier. |
 | `pnpm check` | Check formatting, types and lint. |
 | `pnpm test` | Run the tests. |
-| `pnpm pack` | Pack every package into `out/`. |
-| `pnpm publish` | Publish every package to registry. |
+| `pnpm run pack` | Pack every package into `out/`. |
+| `pnpm run publish` | Publish every package to the registry. |
+
+`pack` and `publish` need `run`: without it, pnpm runs its own command of that name on the root package.
 
 ## Versions
 
